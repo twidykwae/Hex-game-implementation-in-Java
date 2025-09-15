@@ -4,6 +4,5 @@
     <mapping directory="$USER_HOME$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/data_ref" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/src_tester" vcs="Git" />
   </component>
 </project>

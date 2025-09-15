@@ -3,7 +3,20 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
-    <component name="CreatePatchCommitExecutor">
+  <component name="ChangeListManager">
+    <list default="true" id="1295f4da-16fe-40d1-81c8-8861b68b7a8d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/readme.md" beforeDir="false" afterPath="$PROJECT_DIR$/readme.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/HexBoard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/HexBoard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/HexBoardStats.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/HexBoardStats.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CreatePatchCommitExecutor">
     <option name="PATCH_PATH" value="" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -14,7 +27,7 @@
     </option>
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/src_tester" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="ROOT_SYNC" value="DONT_SYNC" />
   </component>
   <component name="ProjectColorInfo">{
@@ -25,12 +38,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-    <component name="RecentsManager">
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Hex Board Stats.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Hex Board Visualizer.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Interactive Hex Board Visualizer.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
     <key name="CopyClassDialog.RECENTS_KEY">
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Interactive Hex Board Visualizer">
+  <component name="RunManager" selected="Application.Hex Board Stats">
     <configuration default="true" type="AndroidRunConfigurationType">
       <option name="DEPLOY" value="true" />
       <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
@@ -92,10 +117,19 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration default="true" type="#org.jetbrains.idea.devkit.run.PluginConfigurationType">
+      <module name="" />
+      <option name="VM_PARAMETERS" value="-Xmx512m -Xms256m -XX:MaxPermSize=250m -ea" />
+      <option name="PROGRAM_PARAMETERS" />
+      <predefined_log_file enabled="true" id="idea.log" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Hex Board Stats" type="Application" factoryName="Application" temporary="true">
       <option name="MAIN_CLASS_NAME" value="HexBoardStats" />
       <module name="01_Hex" />
-      <option name="PROGRAM_PARAMETERS" value="2 15 100" />
+      <option name="PROGRAM_PARAMETERS" value="2 5 10000000" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -103,7 +137,7 @@
     <configuration name="Hex Board Visualizer" type="Application" factoryName="Application" temporary="true">
       <option name="MAIN_CLASS_NAME" value="HexBoardVisualizer" />
       <module name="01_Hex" />
-      <option name="PROGRAM_PARAMETERS" value="input-7-p1.txt" />
+      <option name="PROGRAM_PARAMETERS" value="input-zigzag-5-p1.txt" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -141,15 +175,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="#org.jetbrains.idea.devkit.run.PluginConfigurationType">
-      <module name="" />
-      <option name="VM_PARAMETERS" value="-Xmx512m -Xms256m -XX:MaxPermSize=250m -ea" />
-      <option name="PROGRAM_PARAMETERS" />
-      <predefined_log_file enabled="true" id="idea.log" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <list>
       <item itemvalue="Application.Interactive Hex Board Visualizer" />
       <item itemvalue="Application.Hex Board Visualizer" />
@@ -157,9 +182,9 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.Interactive Hex Board Visualizer" />
         <item itemvalue="Application.Hex Board Stats" />
         <item itemvalue="Application.Hex Board Visualizer" />
+        <item itemvalue="Application.Interactive Hex Board Visualizer" />
       </list>
     </recent_temporary>
   </component>
@@ -167,7 +192,17 @@
   <component name="SvnConfiguration">
     <configuration />
   </component>
-    <component name="V Project">
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1295f4da-16fe-40d1-81c8-8861b68b7a8d" name="Changes" comment="" />
+      <created>1756839458976</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1756839458976</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="V Project">
     <option name="srcBased" value="true" />
   </component>
   <component name="V Toolchain" url="$USER_HOME$/software/v" />
@@ -190,7 +225,7 @@
       <collection />
     </option>
   </component>
-    <component name="antWorkspaceConfiguration">
+  <component name="antWorkspaceConfiguration">
     <option name="IS_AUTOSCROLL_TO_SOURCE" value="false" />
     <option name="FILTER_TARGETS" value="false" />
   </component>

@@ -1,35 +1,108 @@
 /****************************************************************************
  *  This class manages an N-by-N hex game board .
  ****************************************************************************/
-
 public class HexBoard {
+    int N;
+    int[][] board;
+    int[][] uniqueId;
+    int[] log;
+    int unsetTiles;
+
+    QuickFindUF quf1;
+    QuickFindUF quf2;
+
+    int rowcolto1D(int row, int col){
+        return col + (row * N);
+    }
+
     public HexBoard(int N) {
+        if (N < 2){
+            throw new ArithmeticException("Board size has to be N >= 2");
+        } else {
+            this.N = N;
+            this.board = new int[N][N];
+            this.uniqueId = new int[N][N];
+            this.unsetTiles = N * N;
+
+            quf1 = new QuickFindUF((N*N) + 4);
+            quf2 = new QuickFindUF((N*N));
+        }
     }
 
     public int getPlayer(int row, int col) {
-        return 0;
+        return board[row][col];
     }
-    
+
     public boolean isSet(int row, int col) {
-        return false;
+        return board[row][col] != 0;
     }
 
     public boolean isOnWinningPath(int row, int col) {
-        return false;
+        return quf2.connected(rowcolto1D(log[0], log[1]), rowcolto1D(row, col));
     }
 
     public void setTile(int row, int col, int player) {
+        board[row][col] = 0;
+        if (board[row][col] != player){
+            board[row][col] = player;
+            uniqueId[row][col] = rowcolto1D(row, col);
+            log = new int[]{row, col};
+        }
+
+        unsetTiles--;
+
+        int tileAbove  = row - 1;
+        int tileBelow  = row + 1;
+        int tileLeft   = col + 1;
+        int tileRight  = col - 1;
+
+        if (tileAbove >= 0 && board[tileAbove][col] == board[row][col]) {
+            quf1.union(uniqueId[tileAbove][col], uniqueId[row][col]);
+            quf2.union(uniqueId[tileAbove][col], uniqueId[row][col]);
+        }
+        if (tileAbove >= 0 && tileLeft < N && board[tileAbove][tileLeft] == board[row][col]) {
+            quf1.union(uniqueId[row][col], uniqueId[tileAbove][tileLeft]);
+            quf2.union(uniqueId[row][col], uniqueId[tileAbove][tileLeft]);
+        }
+        if (tileRight >= 0 && board[row][tileRight] == board[row][col]) {
+            quf1.union(uniqueId[row][tileRight], uniqueId[row][col]);
+            quf2.union(uniqueId[row][tileRight], uniqueId[row][col]);
+        }
+        if (tileBelow < N && board[row][col] == board[tileBelow][col]) {
+            quf1.union(uniqueId[row][col], uniqueId[tileBelow][col]);
+            quf2.union(uniqueId[row][col], uniqueId[tileBelow][col]);
+        }
+        if (tileBelow < N && tileRight >= 0 && board[row][col] == board[tileBelow][tileRight]) {
+            quf1.union(uniqueId[row][col], uniqueId[tileBelow][tileRight]);
+            quf2.union(uniqueId[row][col], uniqueId[tileBelow][tileRight]);
+        }
+        if (tileLeft < N && board[row][col] == board[row][tileLeft]) {
+            quf1.union(uniqueId[row][col], uniqueId[row][tileLeft]);
+            quf2.union(uniqueId[row][col], uniqueId[row][tileLeft]);
+        }
+        if (row == 0 && board[row][col] == 2) {
+            quf1.union(uniqueId[row][col], (N*N) + 2); // top virtual node for player 2
+        }
+        if (row == N - 1 && board[row][col] == 2) {
+            quf1.union(uniqueId[row][col], (N*N) + 3); // bottom virtual node for player 2
+        }
+        if (col == 0 && board[row][col] == 1) {
+            quf1.union(uniqueId[row][col], (N*N)); // left virtual node for player 1
+        }
+        if (col == N - 1 && board[row][col] == 1) {
+            quf1.union(uniqueId[row][col], (N*N) + 1); // right virtual node for player 1
+        }
     }
 
     public boolean hasPlayer1Won() {
-        return false;
+        return quf1.connected((N*N), (N*N)+1);
     }
 
     public boolean hasPlayer2Won() {
-        return false;
+        return quf1.connected((N*N) + 2, (N*N) + 3);
     }
 
     public int numberOfUnsetTiles() {
-        return 0;
+        return unsetTiles;
     }
 }
